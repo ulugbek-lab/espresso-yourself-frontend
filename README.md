@@ -1,34 +1,61 @@
-# Getting Started with Create React App
+# Espresso Yourself — React Storefront
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app), using the [Redux] and [Redux Toolkit] TS template.
+A coffee and food ordering interface connected to a separate Express REST API.
 
-## Publishing Rules
+[Backend and EJS admin](https://github.com/ulugbek-lab/espresso-yourself) · [Developer portfolio](https://chris-portfolio-iota.vercel.app)
 
-- Layout Components
+## Features and stack
 
+- Product catalog, search, filtering and detail screens.
+- Shopping basket, order history, login, signup and member profile.
+- React 18, TypeScript, Material UI, React Router and Axios.
+- Redux Toolkit for screen state, Context API for session-related state, reusable components and custom hooks.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  UI["Screens and components"] --> State["Redux / Context / hooks"]
+  UI --> Services["Axios services"]
+  Services --> API["Express REST API"]
+  API --> DB[("MongoDB")]
+  API --> Cache[("Redis")]
 ```
-Container 1300px
-Stack
-Box
+
+## Local setup
+
+Start the [backend](https://github.com/ulugbek-lab/espresso-yourself) first.
+
+```bash
+git clone https://github.com/ulugbek-lab/espresso-yourself-frontend.git
+cd espresso-yourself-frontend
+yarn install --frozen-lockfile
 ```
 
-- Type of Components
+Create a local `.env.local`:
 
-```
-- Screen Components: HomePage & ProductsPage
-- Sectional Components: Statistics & PopularDishes
-- Common (Reusable) Component: Header & Footer
+```dotenv
+REACT_APP_API_URL=http://localhost:3055
 ```
 
-## Available Scripts
+```bash
+yarn start
+```
 
-In the project directory, you can run:
+Open http://localhost:3066.
 
-### `yarn run start`
+## Source guide
 
-Runs the app in the development mode.
+- [App routes and layout](src/app/App.tsx)
+- [Redux store](src/app/store.ts)
+- [Authentication context](src/app/context/ContextProvider.tsx)
+- [REST services](src/app/services)
 
-### `yarn run build`
+## Build and verification
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+yarn build
+yarn test --watchAll=false
+```
+
+Build and test results have not been independently verified. The storefront requires its backend for live catalog and order functionality.
