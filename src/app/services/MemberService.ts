@@ -17,10 +17,11 @@ class MemberService {
     try {
       const url = this.path + "/member/top-users";
       const result = await axios.get(url);
-      console.log("getTopUsers", result);
+
+
       return result.data;
     } catch (err) {
-      console.log("Error, getTopUsers:", err);
+      console.error("Error, getTopUsers:");
       throw err;
     }
   }
@@ -28,12 +29,12 @@ class MemberService {
     try {
       const url = this.path + "/member/restaurant";
       const result = await axios.get(url);
-      console.log("getRestaurant", result);
+
 
       const restaurant: Member = result.data;
       return restaurant;
     } catch (err) {
-      console.log("Error, getRestaurant:", err);
+      console.error("Error, getRestaurant:");
       throw err;
     }
   }
@@ -42,15 +43,16 @@ class MemberService {
     try {
       const url = this.path + "/member/signup";
       const result = await axios.post(url, input, { withCredentials: true });
-      console.log("signup", result);
+
 
       const member: Member = result.data.member;
-      console.log(member);
+
+
       localStorage.setItem("memberData", JSON.stringify(member));
 
       return member;
     } catch (err) {
-      console.log("error in signup", err);
+      console.error("error in signup");
       throw err;
     }
   }
@@ -58,15 +60,16 @@ class MemberService {
     try {
       const url = this.path + "/member/login";
       const result = await axios.post(url, input, { withCredentials: true }); //access for creating accesstoken
-      console.log("login", result);
+
 
       const member: Member = result.data.member;
-      console.log(member);
+
+
       localStorage.setItem("memberData", JSON.stringify(member));
 
       return member;
     } catch (err) {
-      console.log("error login:", err);
+      console.error("error login:");
       throw err;
     }
   }
@@ -74,10 +77,11 @@ class MemberService {
     try {
       const url = this.path + "/member/logout";
       const result = await axios.post(url, {}, { withCredentials: true }); //access for creating accesstoken
-      console.log("logout", result);
+
+
       localStorage.removeItem("memberData");
     } catch (err) {
-      console.log("error logout:", err);
+      console.error("error logout:");
       throw err;
     }
   }
@@ -98,12 +102,13 @@ class MemberService {
           "Content-Type": "multipart/form-data",
         },
       });
-      console.log(result);
+
+
       const member: Member = result.data;
       localStorage.setItem("memberData", JSON.stringify(member));
       return member;
     } catch (err) {
-      console.log("error: updateMember:", err);
+      console.error("error: updateMember:");
       throw err;
     }
   }
